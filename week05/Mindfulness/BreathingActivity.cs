@@ -1,11 +1,12 @@
+
 using System;
 
 public class BreathingActivity : Activity
 {
     public BreathingActivity()
     {
-        _name = "Breathing";
-        _description = "This activity will help you relax by guiding you through slow breathing.";
+        Name = "Breathing";
+        Description = "This activity will help you relax by guiding you through slow breathing.";
     }
 
     public void Run()
@@ -15,9 +16,9 @@ public class BreathingActivity : Activity
         int elapsed = 0;
         bool breatheIn = true;
 
-        while (elapsed < _duration)
+        while (elapsed < Duration)
         {
-            int time = Math.Min(5, _duration - elapsed);
+            int time = Math.Min(5, Duration - elapsed);
 
             if (breatheIn)
             {

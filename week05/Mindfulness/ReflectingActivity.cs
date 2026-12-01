@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 
@@ -5,11 +6,14 @@ public class ReflectingActivity : Activity
 {
     private List<string> _prompts;
     private List<string> _questions;
+    private Random _random;
 
     public ReflectingActivity()
     {
-        _name = "Reflecting";
-        _description = "This activity will help you reflect on meaningful experiences.";
+        Name = "Reflecting";
+        Description = "This activity will help you reflect on meaningful experiences and recognize your personal strengths.";
+
+        _random = new Random();
 
         _prompts = new List<string>
         {
@@ -22,48 +26,53 @@ public class ReflectingActivity : Activity
         {
             "Why was this experience meaningful?",
             "How did you feel during this experience?",
-            "What did you learn from it?"
+            "What did you learn from it?",
+            "What strengths did you demonstrate?",
+            "How can you use this experience in the future?"
         };
     }
 
     public void Run()
-{
-    DisplayStartingMessage();
+    {
+        DisplayStartingMessage();
 
-    Console.WriteLine("\nPrepare to reflect on a meaningful experience.");
-    ShowSpinner(3);
+        Console.WriteLine("\nConsider the following prompt:");
+        Console.WriteLine(GetRandomPrompt());
 
-    Console.WriteLine("\nConsider this prompt:");
-    DisplayPrompt();
+        Console.WriteLine("\nWhen you have something in mind, consider these questions:");
 
-    ShowSpinner(3);
+        List<string> unusedQuestions = new List<string>(_questions);
+        DateTime endTime = DateTime.Now.AddSeconds(Duration);
 
-    DisplayQuestions();
+        while (DateTime.Now < endTime)
+        {
+            if (unusedQuestions.Count == 0)
+            {
+                unusedQuestions = new List<string>(_questions);
+            }
 
-    DisplayEndingMessage();
-}
+            int index = _random.Next(unusedQuestions.Count);
+            string question = unusedQuestions[index];
+
+            unusedQuestions.RemoveAt(index);
+
+            Console.WriteLine($"\n{question}");
+
+            int remaining = (int)Math.Ceiling((endTime - DateTime.Now).TotalSeconds);
+
+            if (remaining > 0)
+            {
+                ShowSpinner(Math.Min(3, remaining));
+            }
+        }
+
+        DisplayEndingMessage();
+    }
+
     public string GetRandomPrompt()
     {
-        Random random = new Random();
-        int index = random.Next(_prompts.Count);
-        return _prompts[index];
-    }
-    public string GetRandomQuestion()
-    {
-        Random random = new Random();
-        int index = random.Next(_questions.Count);
-        return _questions[index];
-    }
-    public void DisplayPrompt()
-    {
-        Console.WriteLine(GetRandomPrompt());
-    }
-    public void DisplayQuestions()
-    {
-        foreach (string question in _questions)
-        {
-            Console.WriteLine(question);
-            ShowSpinner(3);
-        }
+        List<string> unusedPrompts = new List<string>(_prompts);
+        int index = _random.Next(unusedPrompts.Count);
+        return unusedPrompts[index];
     }
 }

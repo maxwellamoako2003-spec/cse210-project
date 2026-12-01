@@ -1,3 +1,4 @@
+
 using System;
 
 class Program
@@ -5,6 +6,12 @@ class Program
     static void Main(string[] args)
     {
         string choice = "";
+
+        // Creativity features:
+        // 1. Reflection questions are randomly selected without repetition
+        //   until all questions have been used in the session.
+        // 2. Listing prompts are randomly selected without repetition
+        //    until all prompts have been used.
 
         while (choice != "4")
         {
@@ -32,6 +39,12 @@ class Program
                 ListingActivity activity = new ListingActivity();
                 activity.Run();
             }
+            else if (choice != "4")
+            {
+                Console.WriteLine("Invalid choice. Please select 1, 2, 3, or 4.");
+            }
         }
+
+        Console.WriteLine("Thank you for using the Mindfulness Program!");
     }
 }
